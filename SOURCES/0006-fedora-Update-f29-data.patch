@@ -1,0 +1,121 @@
+From 20dc976635354563e3a311b94263f55402b43c18 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fidencio@redhat.com>
+Date: Thu, 1 Nov 2018 18:31:20 +0100
+Subject: [PATCH] fedora: Update f29 data
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Fabiano Fidêncio <fabiano@fidencio.org>
+Reviewed-by: Felipe Borges <feborges@redhat.com>
+---
+ os/fedoraproject.org/fedora-29.xml | 35 +++++++++++++++++++++---------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/os/fedoraproject.org/fedora-29.xml b/os/fedoraproject.org/fedora-29.xml
+index 149b20f..e8c4e5a 100644
+--- a/os/fedoraproject.org/fedora-29.xml
++++ b/os/fedoraproject.org/fedora-29.xml
+@@ -22,7 +22,7 @@
+     <upgrades id="http://fedoraproject.org/fedora/28"/>
+     <derives-from id="http://fedoraproject.org/fedora/28"/>
+ 
+-    <release-status>prerelease</release-status>
++    <release-date>2018-10-30</release-date>
+ 
+     <variant id="workstation">
+       <name>Fedora 29 Workstation</name>
+@@ -36,13 +36,16 @@
+     <variant id="server-netinst">
+       <name>Fedora 29 Server</name>
+     </variant>
++    <variant id="everything-netinst">
++      <name>Fedora 29 Everything</name>
++    </variant>
+ 
+     
+ 
+     
+     <media live="true" arch="x86_64">
+       <variant id="workstation"/>
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Workstation/x86_64/iso/Fedora-Workstation-Live-x86_64-29_Beta-1.5.iso</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Workstation/x86_64/iso/Fedora-Workstation-Live-x86_64-29-1.2.iso</url>
+       <iso>
+         <volume-id>Fedora-WS-Live-29.*</volume-id>
+         <system-id>LINUX</system-id>
+@@ -54,7 +57,7 @@
+     
+     <media arch="x86_64">
+       <variant id="workstation-netinst"/>
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Workstation/x86_64/iso/Fedora-Workstation-netinst-x86_64-29_Beta-1.5.iso</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Workstation/x86_64/iso/Fedora-Workstation-netinst-x86_64-29-1.2.iso</url>
+       <iso>
+         <volume-id>Fedora-WS-dvd-x86_64-29</volume-id>
+         <system-id>LINUX</system-id>
+@@ -68,11 +71,11 @@
+     
+     <media arch="x86_64">
+       <variant id="server"/>
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Server/x86_64/iso/Fedora-Server-dvd-x86_64-29_Beta-1.5.iso</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Server/x86_64/iso/Fedora-Server-dvd-x86_64-29-1.2.iso</url>
+       <iso>
+         <volume-id>Fedora-S-dvd-x86_64-29</volume-id>
+         <system-id>LINUX</system-id>
+-        <volume-size>3001020416</volume-size>
++        <volume-size>3122104320</volume-size>
+       </iso>
+       <kernel>isolinux/vmlinuz</kernel>
+       <initrd>isolinux/initrd.img</initrd>
+@@ -81,18 +84,30 @@
+     
+     <media arch="x86_64">
+       <variant id="server-netinst"/>
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Server/x86_64/iso/Fedora-Server-netinst-x86_64-29_Beta-1.5.iso</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Server/x86_64/iso/Fedora-Server-netinst-x86_64-29-1.2.iso</url>
+       <iso>
+         <volume-id>Fedora-S-dvd-x86_64-29</volume-id>
+         <system-id>LINUX</system-id>
+-        <volume-size>622301184</volume-size>
++        <volume-size>621264896</volume-size>
++      </iso>
++      <kernel>isolinux/vmlinuz</kernel>
++      <initrd>isolinux/initrd.img</initrd>
++    </media>
++
++    <!-- Everything -->
++    <media arch="x86_64">
++      <variant id="everything-netinst"/>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Everything/x86_64/iso/Fedora-Everything-netinst-x86_64-29-1.2.iso</url>
++      <iso>
++        <volume-id>Fedora-E-dvd-x86_64-29</volume-id>
++        <system-id>LINUX</system-id>
+       </iso>
+       <kernel>isolinux/vmlinuz</kernel>
+       <initrd>isolinux/initrd.img</initrd>
+     </media>
+ 
+     <tree arch="x86_64">
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Workstation/x86_64/os</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Workstation/x86_64/os</url>
+       <variant id="workstation"/>
+       <treeinfo>
+         <family>Fedora</family>
+@@ -102,7 +117,7 @@
+     </tree>
+ 
+     <tree arch="x86_64">
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Server/x86_64/os</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Server/x86_64/os</url>
+       <variant id="server"/>
+       <treeinfo>
+         <family>Fedora</family>
+@@ -132,4 +147,4 @@
+       <script id='http://fedoraproject.org/fedora/kickstart/desktop'/>
+     </installer>
+   </os>
+-</libosinfo>
+\ No newline at end of file
++</libosinfo>
+-- 
+2.19.1
+

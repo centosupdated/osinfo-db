@@ -1,0 +1,34 @@
+From 054343c53ebe1995dd2cf50286950889e392a100 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fabiano@fidencio.org>
+Date: Tue, 30 Oct 2018 16:05:07 +0100
+Subject: [PATCH] silverblue: Update silverblue29 data
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Fabiano Fidêncio <fabiano@fidencio.org>
+Reviewed-by: Felipe Borges <feborges@redhat.com>
+---
+ os/fedoraproject.org/silverblue-29.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/os/fedoraproject.org/silverblue-29.xml b/os/fedoraproject.org/silverblue-29.xml
+index 1fa19c4..369b0b7 100644
+--- a/os/fedoraproject.org/silverblue-29.xml
++++ b/os/fedoraproject.org/silverblue-29.xml
+@@ -11,10 +11,10 @@
+     <upgrades id="http://fedoraproject.org/silverblue/28"/>
+     <derives-from id="http://fedoraproject.org/silverblue/28"/>
+ 
+-    <release-status>prerelease</release-status>
++    <release-date>2018-10-30</release-date>
+ 
+     <media arch="x86_64">
+-      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/test/29_Beta/Silverblue/x86_64/iso/Fedora-Silverblue-ostree-x86_64-29_Beta-1.5.iso</url>
++      <url>https://download.fedoraproject.org/pub/fedora/linux/releases/29/Silverblue/x86_64/iso/Fedora-Silverblue-ostree-x86_64-29-1.2.iso</url>
+       <iso>
+         <volume-id>Fedora-SB-ostree-x86_64-29</volume-id>
+         <system-id>LINUX</system-id>
+-- 
+2.19.1
+

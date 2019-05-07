@@ -1,0 +1,38 @@
+From 468eec7237113ef11bc9229ad7603ba0c20090d8 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fidencio@redhat.com>
+Date: Thu, 18 Oct 2018 08:13:22 +0200
+Subject: [PATCH] debian-testing: upgrades/derives-from debian-9
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Testing will always upgrade/derive-from the latest debian released. It
+also means that whenever we're adding a new debian version, we'll also
+have to udpdate de upgrades/derives-from here.
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1640458
+
+Signed-off-by: Fabiano Fidêncio <fidencio@redhat.com>
+Reviewed-by: Cole Robinson <crobinso@redhat.com>
+---
+ os/debian.org/debian-testing.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/os/debian.org/debian-testing.xml b/os/debian.org/debian-testing.xml
+index af209ae..7ed9073 100644
+--- a/os/debian.org/debian-testing.xml
++++ b/os/debian.org/debian-testing.xml
+@@ -8,8 +8,8 @@
+     <_vendor>Debian Project</_vendor>
+     <family>linux</family>
+     <distro>debian</distro>
+-    <upgrades id="http://debian.org/debian/8"/>
+-    <derives-from id="http://debian.org/debian/8"/>
++    <upgrades id="http://debian.org/debian/9"/>
++    <derives-from id="http://debian.org/debian/9"/>
+ 
+     <resources arch="all">
+       <minimum>
+-- 
+2.19.1
+
