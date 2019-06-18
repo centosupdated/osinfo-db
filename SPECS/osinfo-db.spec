@@ -5,7 +5,7 @@
 Summary: osinfo database files
 Name: osinfo-db
 Version: 20181011
-Release: 8%{?dist}
+Release: 8%{?dist}.1
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
@@ -25,6 +25,8 @@ Patch0006: 0006-fedora-Update-f29-data.patch
 Patch0007: 0007-silverblue-Update-silverblue29-data.patch
 Patch0008: 0008-ubuntu18.10-Update-data-after-release.patch
 Patch0009: 0009-silverblue-Adjust-ostree-ref-name-for-f29.patch
+Patch0010: 0010-rhel-8.0-Update-entry-to-also-match-8.0.x.patch
+Patch0011: 0011-win-Add-win-2k19-entry.patch
 
 %description
 The osinfo database provides information about operating systems and
@@ -63,6 +65,10 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Wed May 29 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20181011-8.1
+- Resolves: rhbz#1714755 - rhel-8.0.x is not detected as rhel-8.0
+- Resolves: rhbz#1714748 - Add win2019 to libosinfo
+
 * Fri Dec 07 2018 Fabiano Fidêncio <fidencio@redhat.com> - 20181011-8
 - Resolves: rhbz#1656917 - backport change to support Fedora 29 Silverblue
 
