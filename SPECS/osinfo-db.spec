@@ -4,29 +4,21 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20181011
-Release: 8%{?dist}.1
+Version: 20190611
+Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
 URL: http://libosinfo.org/
+
+### Downstream Patches ###
+Patch0001: 0001-rhel-Add-rhel-8.1.patch
+Patch0002: 0002-rhel-Add-rhel-7.7.patch
+
 BuildRequires: intltool
 BuildRequires: osinfo-db-tools
 BuildArch: noarch
 Requires: hwdata
-
-### Downstream Patches ###
-Patch0001: 0001-rhel-Add-rhel-7.6-media-info.patch
-Patch0002: 0002-rhel-Add-rhel-8-media-info.patch
-Patch0003: 0003-install-script-Add-JeOS-support-for-rhel-8.patch
-Patch0004: 0004-install-script-Add-Desktop-support-for-rhel-8.patch
-Patch0005: 0005-debian-testing-upgrades-derives-from-debian-9.patch
-Patch0006: 0006-fedora-Update-f29-data.patch
-Patch0007: 0007-silverblue-Update-silverblue29-data.patch
-Patch0008: 0008-ubuntu18.10-Update-data-after-release.patch
-Patch0009: 0009-silverblue-Adjust-ostree-ref-name-for-f29.patch
-Patch0010: 0010-rhel-8.0-Update-entry-to-also-match-8.0.x.patch
-Patch0011: 0011-win-Add-win-2k19-entry.patch
 
 %description
 The osinfo database provides information about operating systems and
@@ -39,7 +31,7 @@ for p in %patches ; do
     %__patch -p1 -i $p
 done
 
-# Remove spurious leftovers frm when applying the patches
+# Remove spurious leftovers from when applying the patches
 find ../%{name}-%{version}/ -name "*.orig" -exec rm -f {} \;
 
 # For us to be able to apply patches on top of a rebase, we:
@@ -65,9 +57,21 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
-* Wed May 29 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20181011-8.1
-- Resolves: rhbz#1714755 - rhel-8.0.x is not detected as rhel-8.0
-- Resolves: rhbz#1714748 - Add win2019 to libosinfo
+* Wed Jun 12 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190611-1
+- Update to v20190611 release
+- Resolves: rhbz#1699990 - Rebase to the latest upstream release
+
+* Thu May 23 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190504-2
+- Add rhel-8.1 & rhel-7.7 entry
+- Resolves: rhbz#1713245 - Add rhel-8.1 and rhel-7.7 entries
+
+* Fri May 10 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190504-1
+- Update to v20190504 release
+- Resolves: rhbz#1699990 - Rebase to the latest upstream release
+- Resolves: rhbz#1689817 - virt-manager cannot detect operating system name
+                           for rhel8.0.0 tree automatically
+- Resolves: rhbz#1703480 - rhel8.0.x is not detected as rhel8.0
+- Resolves: rhbz#1685364 - Add win2019 to libosinfo
 
 * Fri Dec 07 2018 Fabiano Fidêncio <fidencio@redhat.com> - 20181011-8
 - Resolves: rhbz#1656917 - backport change to support Fedora 29 Silverblue
