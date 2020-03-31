@@ -4,7 +4,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20190319
+Version: 20190805
 Release: 2%{?dist}
 License: LGPLv2+
 Source0: https://releases.pagure.org/libosinfo/%{name}-%{version}.tar.xz
@@ -16,8 +16,11 @@ BuildArch: noarch
 Requires: hwdata
 
 ### Downstream Patches ###
-Patch0001: 0001-rhel-Add-rhel-7.7-info.patch
-Patch0002: 0002-rhel-Adjust-8.0-8-unknown-regex.patch
+Patch0001: 0001-rhel-7.7-Add-entry.patch
+Patch0002: 0002-rhel-7.8-Add-entry.patch
+Patch0003: 0003-install-script-rhel-jeos-packages-section-must-end-w.patch
+Patch0004: 0004-install-script-fedora-jeos-packages-section-must-end.patch
+Patch0005: 0005-install-script-rhel-jeos-Single-quote-value-for-comp.patch
 
 %description
 The osinfo database provides information about operating systems and
@@ -54,6 +57,14 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Wed Sep 11 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190805-2
+- Resolves: rhbz#1750807 - Fedora/RHEL/CentOS JeOS kickstart files for
+                           unattended installation are broken
+
+* Mon Aug 12 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190805-1
+- Resolves: rhbz#1737367 - Update to latest upstream release
+- Resolves: rhbz#1737369 - Add 7.8 to the osinfo-db which will be used on 7.8
+
 * Tue Mar 19 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190319-2
 - Related: rhbz#1647782 - Rebase osinfo-db to the latest version
 
