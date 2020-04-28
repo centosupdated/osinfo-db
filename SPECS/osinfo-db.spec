@@ -4,7 +4,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20190611
+Version: 20200203
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
@@ -12,8 +12,8 @@ Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.
 URL: http://libosinfo.org/
 
 ### Downstream Patches ###
-Patch0001: 0001-rhel-Add-rhel-8.1.patch
-Patch0002: 0002-rhel-Add-rhel-7.7.patch
+Patch0001: 0001-rhel-Add-7.8-entry.patch
+Patch0002: 0002-rhel-Add-8.2-entry.patch
 
 BuildRequires: intltool
 BuildRequires: osinfo-db-tools
@@ -33,6 +33,9 @@ done
 
 # Remove spurious leftovers from when applying the patches
 find ../%{name}-%{version}/ -name "*.orig" -exec rm -f {} \;
+
+# Remove the upstream virtio-win / spice-guest-tools drivers
+find ../%{name}-%{version}/os/microsoft.com/ -name "win-*.d" -type d -exec rm -rf {} +
 
 # For us to be able to apply patches on top of a rebase, we:
 # 1. unpack the sources
@@ -57,6 +60,16 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Mon Feb 03 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200203-1
+- Update to v20200203 release
+- Resolves: rhbz#1780529 - Update to the latest upstream release
+
+* Tue Dec 10 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20191125-1
+- Updated to v20191125 release
+- Resolves: rhbz#1780529 - Update to the latest upstream release
+- Add rhel8.2 & rhel7.8 entries
+- Remove upstream virtio-win / spice-guest-tools drivers
+
 * Wed Jun 12 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190611-1
 - Update to v20190611 release
 - Resolves: rhbz#1699990 - Rebase to the latest upstream release
