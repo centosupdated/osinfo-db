@@ -4,7 +4,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20191125
+Version: 20200529
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
@@ -12,8 +12,7 @@ Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.
 URL: http://libosinfo.org/
 
 ### Downstream Patches ###
-Patch0001: 0001-rhel-Add-7.8-entry.patch
-Patch0002: 0002-rhel-Add-8.2-entry.patch
+Patch0001: 0001-rhel-Add-8.3-entry.patch
 
 BuildRequires: intltool
 BuildRequires: osinfo-db-tools
@@ -60,6 +59,15 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Sun May 31 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200529-1
+- Update to v20200529 release
+- Resolves: rhbz#1837756 - osinfo-db is out of date
+- Resolves: rhbz#1707119 - Provide information about UEFI support for guests (osinfo-db)
+
+* Mon Feb 03 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200203-1
+- Update to v20200203 release
+- Resolves: rhbz#1780529 - Update to the latest upstream release
+
 * Tue Dec 10 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20191125-1
 - Updated to v20191125 release
 - Resolves: rhbz#1780529 - Update to the latest upstream release
