@@ -1,20 +1,23 @@
-From d01d95487589da131e125c7af251ec193b80c707 Mon Sep 17 00:00:00 2001
-From: rpm-build <rpm-build>
-Date: Sun, 31 May 2020 14:20:28 +0100
+From 6bf4cdcf52a55263c6d6f2ea63873fd497fc5b54 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fidencio@redhat.com>
+Date: Tue, 4 Aug 2020 23:29:53 +0200
 Subject: [PATCH] rhel: Add 8.3 entry
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Signed-off-by: rpm-build <rpm-build>
+Signed-off-by: Fabiano Fidêncio <fidencio@redhat.com>
 ---
- os/redhat.com/rhel-8-unknown.xml |  20 ++---
- os/redhat.com/rhel-8.3.xml       | 134 +++++++++++++++++++++++++++++++
- 2 files changed, 144 insertions(+), 10 deletions(-)
+ os/redhat.com/rhel-8-unknown.xml |  20 ++--
+ os/redhat.com/rhel-8.3.xml       | 165 +++++++++++++++++++++++++++++++
+ 2 files changed, 175 insertions(+), 10 deletions(-)
  create mode 100644 os/redhat.com/rhel-8.3.xml
 
 diff --git a/os/redhat.com/rhel-8-unknown.xml b/os/redhat.com/rhel-8-unknown.xml
-index 66afe5a..8094635 100644
+index b7f0ba2..dc9941d 100644
 --- a/os/redhat.com/rhel-8-unknown.xml
 +++ b/os/redhat.com/rhel-8-unknown.xml
-@@ -25,13 +25,13 @@
+@@ -28,12 +28,12 @@
      <family>linux</family>
      <distro>rhel</distro>
      <codename>Ootpa</codename>
@@ -22,7 +25,6 @@ index 66afe5a..8094635 100644
 -    <derives-from id="http://redhat.com/rhel/8.2"/>
 +    <upgrades id="http://redhat.com/rhel/8.3"/>
 +    <derives-from id="http://redhat.com/rhel/8.3"/>
- 
      <media arch="x86_64">
        <iso>
          <system-id>LINUX</system-id>
@@ -31,31 +33,28 @@ index 66afe5a..8094635 100644
        </iso>
        <kernel>isolinux/vmlinuz</kernel>
        <initrd>isolinux/initrd.img</initrd>
-@@ -40,28 +40,28 @@
+@@ -41,46 +41,46 @@
      <media arch="aarch64">
-        <iso>
-          <system-id>LINUX</system-id>
--         <volume-id>RHEL-8-([3-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*aarch64$</volume-id>
-+         <volume-id>RHEL-8-([4-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*aarch64$</volume-id>
-        </iso>
-      </media>
- 
+       <iso>
+         <system-id>LINUX</system-id>
+-        <volume-id>RHEL-8-([3-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*aarch64$</volume-id>
++        <volume-id>RHEL-8-([4-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*aarch64$</volume-id>
+       </iso>
+     </media>
      <media arch="ppc64le">
-        <iso>
-          <system-id>PPC</system-id>
--         <volume-id>RHEL[_-]8[_-]([3-9]|[1-9][0-9])([_-]([0-9]|[1-9][0-9]))?.*ppc64le$</volume-id>
-+         <volume-id>RHEL[_-]8[_-]([4-9]|[1-9][0-9])([_-]([0-9]|[1-9][0-9]))?.*ppc64le$</volume-id>
-        </iso>
-      </media>
- 
+       <iso>
+         <system-id>PPC</system-id>
+-        <volume-id>RHEL[_-]8[_-]([3-9]|[1-9][0-9])([_-]([0-9]|[1-9][0-9]))?.*ppc64le$</volume-id>
++        <volume-id>RHEL[_-]8[_-]([4-9]|[1-9][0-9])([_-]([0-9]|[1-9][0-9]))?.*ppc64le$</volume-id>
+       </iso>
+     </media>
      <media arch="s390x">
-        <iso>
-          <system-id>LINUX</system-id>
--         <volume-id>RHEL-8-([3-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*s390x$</volume-id>
-+         <volume-id>RHEL-8-([4-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*s390x$</volume-id>
-        </iso>
-      </media>
- 
+       <iso>
+         <system-id>LINUX</system-id>
+-        <volume-id>RHEL-8-([3-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*s390x$</volume-id>
++        <volume-id>RHEL-8-([4-9]|[1-9][0-9])(-[0-9]|[1-9][0-9])?.*s390x$</volume-id>
+       </iso>
+     </media>
      <tree arch="aarch64">
        <treeinfo>
          <family>Red Hat Enterprise Linux</family>
@@ -64,7 +63,6 @@ index 66afe5a..8094635 100644
          <arch>aarch64</arch>
        </treeinfo>
      </tree>
-@@ -69,7 +69,7 @@
      <tree arch="ppc64le">
        <treeinfo>
          <family>Red Hat Enterprise Linux</family>
@@ -73,7 +71,6 @@ index 66afe5a..8094635 100644
          <arch>ppc64le</arch>
        </treeinfo>
      </tree>
-@@ -77,7 +77,7 @@
      <tree arch="s390x">
        <treeinfo>
          <family>Red Hat Enterprise Linux</family>
@@ -82,7 +79,6 @@ index 66afe5a..8094635 100644
          <arch>s390x</arch>
        </treeinfo>
      </tree>
-@@ -85,7 +85,7 @@
      <tree arch="x86_64">
        <treeinfo>
          <family>Red Hat Enterprise Linux</family>
@@ -93,36 +89,35 @@ index 66afe5a..8094635 100644
      </tree>
 diff --git a/os/redhat.com/rhel-8.3.xml b/os/redhat.com/rhel-8.3.xml
 new file mode 100644
-index 0000000..6427990
+index 0000000..b0ed3fe
 --- /dev/null
 +++ b/os/redhat.com/rhel-8.3.xml
-@@ -0,0 +1,134 @@
-+<?xml version="1.0" encoding="UTF-8"?>
+@@ -0,0 +1,165 @@
++<?xml version="1.0"?>
 +<libosinfo version="0.0.1">
-+
++  <!-- Licensed under the GNU General Public License version 2 or later.
++     See http://www.gnu.org/licenses/ for a copy of the license text -->
 +  <os id="http://redhat.com/rhel/8.3">
 +    <short-id>rhel8.3</short-id>
 +    <name>Red Hat Enterprise Linux 8.3</name>
 +    <version>8.3</version>
 +    <vendor>Red Hat, Inc</vendor>
-+    <vendor xml:lang="ca">Red Hat, Inc</vendor>
-+    <vendor xml:lang="de">Red Hat, Inc</vendor>
-+    <vendor xml:lang="es">Red Hat, Inc</vendor>
-+    <vendor xml:lang="fr">Red Hat, Inc</vendor>
-+    <vendor xml:lang="id">Red Hat, Inc</vendor>
-+    <vendor xml:lang="it">Red Hat, Inc</vendor>
-+    <vendor xml:lang="ja">Red Hat, Inc</vendor>
-+    <vendor xml:lang="pl">Red Hat, Inc</vendor>
-+    <vendor xml:lang="pt_BR">Red Hat, Inc</vendor>
 +    <vendor xml:lang="uk">Red Hat, Inc</vendor>
++    <vendor xml:lang="tr">Red Hat, Inc</vendor>
++    <vendor xml:lang="pt_BR">Red Hat, Inc</vendor>
++    <vendor xml:lang="pl">Red Hat, Inc</vendor>
++    <vendor xml:lang="ja">Red Hat, Inc</vendor>
++    <vendor xml:lang="it">Red Hat, Inc</vendor>
++    <vendor xml:lang="id">Red Hat, Inc</vendor>
++    <vendor xml:lang="fr">Red Hat, Inc</vendor>
++    <vendor xml:lang="es">Red Hat, Inc</vendor>
++    <vendor xml:lang="de">Red Hat, Inc</vendor>
++    <vendor xml:lang="ca">Red Hat, Inc</vendor>
 +    <family>linux</family>
 +    <distro>rhel</distro>
 +    <codename>Ootpa</codename>
 +    <upgrades id="http://redhat.com/rhel/8.2"/>
 +    <derives-from id="http://redhat.com/rhel/8.2"/>
-+
-+    <release-date>2020-11-03</release-date>
-+
 +    <media arch="x86_64">
 +      <iso>
 +        <system-id>LINUX</system-id>
@@ -131,7 +126,6 @@ index 0000000..6427990
 +      <kernel>isolinux/vmlinuz</kernel>
 +      <initrd>isolinux/initrd.img</initrd>
 +    </media>
-+
 +    <media arch="ppc64le">
 +      <iso>
 +        <system-id>PPC</system-id>
@@ -140,21 +134,18 @@ index 0000000..6427990
 +      <kernel>ppc/ppc64/vmlinuz</kernel>
 +      <initrd>ppc/ppc64/initrd.img</initrd>
 +    </media>
-+
 +    <media arch="aarch64">
 +      <iso>
 +        <system-id>LINUX</system-id>
 +        <volume-id>RHEL-8-3-(([0-9]|[1-9][0-9])-)?BaseOS-aarch64</volume-id>
 +      </iso>
 +    </media>
-+
 +    <media arch="s390x">
 +      <iso>
 +        <system-id>LINUX</system-id>
 +        <volume-id>RHEL-8-3-(([0-9]|[1-9][0-9])-)?BaseOS-s390x</volume-id>
 +      </iso>
 +    </media>
-+
 +    <tree arch="aarch64">
 +      <treeinfo>
 +        <family>Red Hat Enterprise Linux</family>
@@ -162,7 +153,6 @@ index 0000000..6427990
 +        <arch>aarch64</arch>
 +      </treeinfo>
 +    </tree>
-+
 +    <tree arch="ppc64le">
 +      <treeinfo>
 +        <family>Red Hat Enterprise Linux</family>
@@ -170,7 +160,6 @@ index 0000000..6427990
 +        <arch>ppc64le</arch>
 +      </treeinfo>
 +    </tree>
-+
 +    <tree arch="s390x">
 +      <treeinfo>
 +        <family>Red Hat Enterprise Linux</family>
@@ -178,7 +167,6 @@ index 0000000..6427990
 +        <arch>s390x</arch>
 +      </treeinfo>
 +    </tree>
-+
 +    <tree arch="x86_64">
 +      <treeinfo>
 +        <family>Red Hat Enterprise Linux</family>
@@ -186,7 +174,6 @@ index 0000000..6427990
 +        <arch>x86_64</arch>
 +      </treeinfo>
 +    </tree>
-+
 +    <resources arch="ppc64le">
 +      <minimum>
 +        <n-cpus>1</n-cpus>
@@ -194,14 +181,64 @@ index 0000000..6427990
 +        <ram>2147483648</ram>
 +        <storage>10737418240</storage>
 +      </minimum>
-+
 +      <recommended>
 +        <cpu>4000000000</cpu>
 +        <ram>2147483648</ram>
 +        <storage>21474836480</storage>
 +      </recommended>
++      <maximum>
++        <n-cpus>768</n-cpus>
++        <ram>35184372088832</ram>
++      </maximum>
 +    </resources>
-+
++    <resources arch="x86_64">
++      <minimum>
++        <cpu>1000000000</cpu>
++        <ram>1610612736</ram>
++        <storage>10737418240</storage>
++      </minimum>
++      <recommended>
++        <cpu>1000000000</cpu>
++        <ram>1610612736</ram>
++        <storage>21474836480</storage>
++      </recommended>
++      <maximum>
++        <n-cpus>768</n-cpus>
++        <ram>26388279066624</ram>
++      </maximum>
++      <network-install>
++        <ram>3221225472</ram>
++      </network-install>
++    </resources>
++    <resources arch="s390x">
++      <minimum>
++        <ram>1073741824</ram>
++        <storage>10737418240</storage>
++      </minimum>
++      <recommended>
++        <storage>21474836480</storage>
++      </recommended>
++      <maximum>
++        <n-cpus>340</n-cpus>
++        <ram>17592186044416</ram>
++      </maximum>
++      <network-install>
++        <ram>2147483648</ram>
++      </network-install>
++    </resources>
++    <resources arch="aarch64">
++      <minimum>
++        <ram>2147483648</ram>
++        <storage>10737418240</storage>
++      </minimum>
++      <recommended>
++        <storage>21474836480</storage>
++      </recommended>
++      <maximum>
++        <n-cpus>256</n-cpus>
++        <ram>1649267441664</ram>
++      </maximum>
++    </resources>
 +    <resources arch="all">
 +      <minimum>
 +        <n-cpus>1</n-cpus>
@@ -209,29 +246,18 @@ index 0000000..6427990
 +        <ram>1610612736</ram>
 +        <storage>10737418240</storage>
 +      </minimum>
-+
 +      <recommended>
 +        <cpu>1000000000</cpu>
 +        <ram>1610612736</ram>
 +        <storage>21474836480</storage>
 +      </recommended>
-+
-+      <maximum>
-+        <ram>26388279066624</ram>
-+      </maximum>
-+
-+      <network-install>
-+        <ram>3221225472</ram>
-+      </network-install>
 +    </resources>
-+
 +    <installer>
-+      <script id='http://redhat.com/rhel/kickstart/jeos'/>
-+      <script id='http://redhat.com/rhel/kickstart/desktop'/>
++      <script id="http://redhat.com/rhel/kickstart/jeos"/>
++      <script id="http://redhat.com/rhel/kickstart/desktop"/>
 +    </installer>
 +  </os>
 +</libosinfo>
-\ No newline at end of file
 -- 
 2.26.2
 
