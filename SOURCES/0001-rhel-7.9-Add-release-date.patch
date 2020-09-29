@@ -1,0 +1,36 @@
+From 2ed0dc77ade74c3e7c6af12c0808b44106ee71c4 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fidencio@redhat.com>
+Date: Fri, 29 May 2020 13:24:24 +0200
+Subject: [PATCH] rhel-7.9: Add release date
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Fabiano Fidêncio <fidencio@redhat.com>
+---
+ os/redhat.com/rhel-7.9.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/os/redhat.com/rhel-7.9.xml b/os/redhat.com/rhel-7.9.xml
+index e052535..bbd7cf5 100644
+--- a/os/redhat.com/rhel-7.9.xml
++++ b/os/redhat.com/rhel-7.9.xml
+@@ -23,7 +23,7 @@
+     <upgrades id="http://redhat.com/rhel/7.8"/>
+     <derives-from id="http://redhat.com/rhel/7.8"/>
+ 
+-    <release-status>prerelease</release-status>
++    <release-date>2020-08-11</release-date>
+ 
+     <media arch="x86_64">
+       <iso>
+@@ -152,4 +152,4 @@
+       <script id='http://redhat.com/rhel/kickstart/desktop'/>
+     </installer>
+   </os>
+-</libosinfo>
+\ No newline at end of file
++</libosinfo>
+-- 
+2.26.2
+

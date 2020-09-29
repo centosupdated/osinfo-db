@@ -4,8 +4,8 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20190805
-Release: 2%{?dist}
+Version: 20200529
+Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://releases.pagure.org/libosinfo/%{name}-%{version}.tar.xz
 Source1: /https://releases.pagure.org/libosinfo/%{name}-%{version}.tar.xz.asc
@@ -16,11 +16,7 @@ BuildArch: noarch
 Requires: hwdata
 
 ### Downstream Patches ###
-Patch0001: 0001-rhel-7.7-Add-entry.patch
-Patch0002: 0002-rhel-7.8-Add-entry.patch
-Patch0003: 0003-install-script-rhel-jeos-packages-section-must-end-w.patch
-Patch0004: 0004-install-script-fedora-jeos-packages-section-must-end.patch
-Patch0005: 0005-install-script-rhel-jeos-Single-quote-value-for-comp.patch
+Patch0001: 0001-rhel-7.9-Add-release-date.patch
 
 %description
 The osinfo database provides information about operating systems and
@@ -57,6 +53,11 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Fri May 29 2020 Fabiano Fidêncio <fidencio@redhat.com< - 20200529-1
+- Resolves: rhbz#1839905 - [RHEL7.9] "virt-install --os-variant rhel7.9"i
+                           fails with error
+- Resolves: rhbz##1840085 - Rebase to the latest upstream release
+
 * Wed Sep 11 2019 Fabiano Fidêncio <fidencio@redhat.com> - 20190805-2
 - Resolves: rhbz#1750807 - Fedora/RHEL/CentOS JeOS kickstart files for
                            unattended installation are broken
