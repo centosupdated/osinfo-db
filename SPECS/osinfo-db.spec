@@ -4,16 +4,12 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20200203
+Version: 20200813
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
 URL: http://libosinfo.org/
-
-### Downstream Patches ###
-Patch0001: 0001-rhel-Add-7.8-entry.patch
-Patch0002: 0002-rhel-Add-8.2-entry.patch
 
 BuildRequires: intltool
 BuildRequires: osinfo-db-tools
@@ -27,9 +23,6 @@ provisioning of new virtual machines
 
 %prep
 %setup
-for p in %patches ; do
-    %__patch -p1 -i $p
-done
 
 # Remove spurious leftovers from when applying the patches
 find ../%{name}-%{version}/ -name "*.orig" -exec rm -f {} \;
@@ -60,6 +53,24 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Thu Aug 13 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200813-1
+- Update to v20200813 release
+- Related: rhbz#1837756 - osinfo-db is out of date
+- Resolves: rhbz#1868030 - 'osinfo-query os' is missing latest version of Ubuntu and Oracle Linux
+
+* Tue Aug 04 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200804-2
+- Remove duplicated virtio1.0-fs device
+- Related: rhbz#1837756 - osinfo-db is out of date
+
+* Tue Aug 04 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200804-1
+- Update to v20200804 release
+- Related: rhbz#1837756 - osinfo-db is out of date
+
+* Sun May 31 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200529-1
+- Update to v20200529 release
+- Resolves: rhbz#1837756 - osinfo-db is out of date
+- Resolves: rhbz#1707119 - Provide information about UEFI support for guests (osinfo-db)
+
 * Mon Feb 03 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200203-1
 - Update to v20200203 release
 - Resolves: rhbz#1780529 - Update to the latest upstream release
