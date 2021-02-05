@@ -1,16 +1,13 @@
 # -*- rpm-spec -*-
 
-%define PatchedSource ../%{name}-%{version}-patched.tar.xz
-
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20200813
+Version: 20210202
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
 URL: http://libosinfo.org/
-
 BuildRequires: intltool
 BuildRequires: osinfo-db-tools
 BuildArch: noarch
@@ -21,25 +18,8 @@ The osinfo database provides information about operating systems and
 hypervisor platforms to facilitate the automated configuration and
 provisioning of new virtual machines
 
-%prep
-%setup
-
-# Remove spurious leftovers from when applying the patches
-find ../%{name}-%{version}/ -name "*.orig" -exec rm -f {} \;
-
-# Remove the upstream virtio-win / spice-guest-tools drivers
-find ../%{name}-%{version}/os/microsoft.com/ -name "win-*.d" -type d -exec rm -rf {} +
-
-# For us to be able to apply patches on top of a rebase, we:
-# 1. unpack the sources
-# 2. patch the sources
-# 3. pack the sources in a tarball
-# 4. feed the patched tarball to osinfo-db-import
-%build
-tar -cvJf %{PatchedSource} ../%{name}-%{version}/
-
 %install
-osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
+osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{SOURCE0}
 
 %files
 %dir %{_datadir}/osinfo/
@@ -53,6 +33,9 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Thu Feb 04 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 20201218-3
+- Resolves: rhbz#1903300 - rebase osinfo-db to latest fedora
+
 * Thu Aug 13 2020 Fabiano Fidêncio <fidencio@redhat.com> - 20200813-1
 - Update to v20200813 release
 - Related: rhbz#1837756 - osinfo-db is out of date
