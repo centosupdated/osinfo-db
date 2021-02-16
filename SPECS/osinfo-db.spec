@@ -2,7 +2,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20210202
+Version: 20210215
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
@@ -20,6 +20,10 @@ provisioning of new virtual machines
 
 %install
 osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{SOURCE0}
+%if 0%{?rhel}
+# Remove the upstream virtio-win / spice-guest-tools drivers
+find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -exec rm -rf {} +
+%endif
 
 %files
 %dir %{_datadir}/osinfo/
@@ -33,6 +37,9 @@ osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{SOURCE0}
 %{_datadir}/osinfo/schema
 
 %changelog
+* Mon Feb 15 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210215-1
+- Resolves: rhbz#1903300 - rebase osinfo-db to latest fedora
+
 * Thu Feb 04 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 20201218-3
 - Resolves: rhbz#1903300 - rebase osinfo-db to latest fedora
 
