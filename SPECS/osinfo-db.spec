@@ -2,7 +2,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20210809
+Version: 20211216
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
@@ -37,6 +37,10 @@ find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -
 %{_datadir}/osinfo/schema
 
 %changelog
+* Thu Dec 16 2021 Victor Toso <victortoso@redhat.com> - 20211216-1
+- Update to new release (v20211216)
+  Resolves: rhbz#1976818
+
 * Mon Aug 09 2021 Fabiano Fidêncio <fidencio@redhat.com> - 20210809-1
 - Update to new release (v20210806)
 
