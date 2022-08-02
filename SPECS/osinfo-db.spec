@@ -2,7 +2,7 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20220516
+Version: 20220727
 Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
@@ -37,6 +37,10 @@ find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -
 %{_datadir}/osinfo/schema
 
 %changelog
+* Thu Jul 28 2022 Victor Toso <victortoso@redhat.com> - 20220727-1
+- Update to new release (v20220727)
+  Resolves: rhbz#2083663
+
 * Tue May 17 2022 Victor Toso <victortoso@redhat.com> - 20220516-1
 - Update to new release (v20220516)
   Resolves: rhbz#2083663
