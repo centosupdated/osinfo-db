@@ -1,14 +1,20 @@
 # -*- rpm-spec -*-
 
+%define PatchedSource ../%{name}-%{version}-patched.tar.xz
+%define ExtractedSource %{name}-%{version}
+
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20211216
-Release: 1%{?dist}
+Version: 20220727
+Release: 3%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
 URL: http://libosinfo.org/
+Patch0001: 0001-rhel-Add-RHEL-8.7-prerelease.patch
+Patch0002: 0002-rhel-Add-RHEL-9.1-prerelease.patch
 BuildRequires: intltool
+BuildRequires: git-core
 BuildRequires: osinfo-db-tools
 BuildArch: noarch
 Requires: hwdata
@@ -18,8 +24,15 @@ The osinfo database provides information about operating systems and
 hypervisor platforms to facilitate the automated configuration and
 provisioning of new virtual machines
 
+%prep
+%autosetup -S git_am
+
+%build
+rm -rf ../%{ExtractedSource}/.git
+tar -cvJf %{PatchedSource} ../%{ExtractedSource}/
+
 %install
-osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{SOURCE0}
+osinfo-db-import  --root %{buildroot} --dir %{_datadir}/osinfo %{PatchedSource}
 %if 0%{?rhel}
 # Remove the upstream virtio-win / spice-guest-tools drivers
 find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -exec rm -rf {} +
@@ -37,6 +50,22 @@ find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -
 %{_datadir}/osinfo/schema
 
 %changelog
+* Wed Aug 03 2022 Victor Toso <victortoso@redhat.com> - 20220727-3
+- Fixes previous build not using the patched database
+  Resolves: rhbz#2112406
+
+* Tue Aug 02 2022 Victor Toso <victortoso@redhat.com> - 20220727-2
+- Add prereleases: rhel-8.7 and rhel-9.1
+  Resolves: rhbz#2112406
+
+* Thu Jul 28 2022 Victor Toso <victortoso@redhat.com> - 20220727-1
+- Update for new release (v20220727)
+- Resolves: bz#2083660
+
+* Tue May 17 2022 Victor Toso <victortoso@redhat.com> - 20220516-1
+- Update for new release (v20220516)
+- Resolves: bz#2083660
+
 * Thu Dec 16 2021 Victor Toso <victortoso@redhat.com> - 20211216-1
 - Update for new release (v20211216)
 - Resolves: bz#2003156
