@@ -5,14 +5,13 @@
 
 Summary: osinfo database files
 Name: osinfo-db
-Version: 20220727
-Release: 3%{?dist}
+Version: 20221130
+Release: 1%{?dist}
 License: LGPLv2+
 Source0: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz
 Source1: https://fedorahosted.org/releases/l/i/libosinfo/%{name}-%{version}.tar.xz.asc
 URL: http://libosinfo.org/
-Patch0001: 0001-rhel-Add-RHEL-8.7-prerelease.patch
-Patch0002: 0002-rhel-Add-RHEL-9.1-prerelease.patch
+Patch0001: 0001-Add-prereleases-rhel-8.8-and-rhel-9.2.patch
 BuildRequires: intltool
 BuildRequires: git-core
 BuildRequires: osinfo-db-tools
@@ -50,9 +49,11 @@ find %{buildroot}/%{_datadir}/osinfo/os/microsoft.com/ -name "win-*.d" -type d -
 %{_datadir}/osinfo/schema
 
 %changelog
-* Wed Aug 03 2022 Victor Toso <victortoso@redhat.com> - 20220727-3
-- Fixes previous build not using the patched database
-  Resolves: rhbz#2112406
+* Wed Nov 30 2022 Victor Toso <victortoso@redhat.com> - 20221130-1
+- Update for new release (v20221130)
+  Resolves: rhbz#2135751
+- Add rhel-8.8 and rhel-9.2 prereleases
+  Related: rhbz#2135751
 
 * Tue Aug 02 2022 Victor Toso <victortoso@redhat.com> - 20220727-2
 - Add prereleases: rhel-8.7 and rhel-9.1
